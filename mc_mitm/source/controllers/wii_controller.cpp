@@ -55,6 +55,7 @@ namespace ams::controller {
     }
 
     Result WiiController::Initialize() {
+            m_device_info = SwitchDevices::JoyConRight;
         R_TRY(this->SetReportMode(0x31));
         R_TRY(EmulatedSwitchController::Initialize());
 
@@ -176,6 +177,10 @@ namespace ams::controller {
             button_state.Assign(SwitchButton::Plus,  buttons->plus);
             button_state.Assign(SwitchButton::Home,  buttons->home);
         } else {
+                    m_right_stick.SetValues(
+            DpadStickPositions[1 + buttons->dpad_right - buttons->dpad_left],
+            DpadStickPositions[1 + buttons->dpad_down - buttons->dpad_up]
+        );
             button_state.Assign(SwitchButton::Down,  buttons->dpad_down);
             button_state.Assign(SwitchButton::Up,    buttons->dpad_up);
             button_state.Assign(SwitchButton::Right, buttons->dpad_right);
