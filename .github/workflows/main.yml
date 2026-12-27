@@ -17,7 +17,7 @@ jobs:
 
       - name: Update libnx
         run: |
-          git clone --depth 1 https://github.com /tmp/libnx
+          git clone --depth 1 https://github.com/switchbrew/libnx.git /tmp/libnx
           make -C /tmp/libnx -j$(nproc) install
 
       - name: Compile
